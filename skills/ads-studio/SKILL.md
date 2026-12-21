@@ -36,7 +36,7 @@ ads/<name>/voice-script.md  Darija voice-over with per-scene timings
 4. **Big proof 10–17 s:** the one feature nobody else has, shown working (Qirat: one Darja sentence → sale + credit recorded).
 5. **Strong promise 17–23 s:** a number they feel (Qirat: market falls, your piece stays at 27 000).
 6. **Everything else 23–27 s:** 4–6 feature chips, one line each.
-7. **Offer + CTA 27–32 s:** price model, free trial, «اضغط على البوطون لتحت», contact.
+7. **Offer + CTA 27–32 s:** no price and no free trial (owner rule), «اضغط على البوطون، وابعثلنا فـ الواتساب», slogan.
 Read the app's README / landing page first: **only real features**, honest wording (Qirat: the scale is plugged into the PC and its weight shows live on the phone; phone printing comes out of the PC printer). Check the app's latest commits too: the landing page can lag behind.
 All text in correct Algerian Darja: load the `darja` skill and check every line.
 
