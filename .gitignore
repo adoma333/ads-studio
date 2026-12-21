@@ -1,0 +1,4 @@
+out/preview/
+out/*.log
+tmp/
+node_modules/

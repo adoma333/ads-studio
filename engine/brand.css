@@ -1,0 +1,70 @@
+/* ads-studio — brand stage. One fixed look for every ad. */
+@font-face { font-family: Tajawal; font-weight: 400; src: url(../fonts/tajawal-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Tajawal; font-weight: 700; src: url(../fonts/tajawal-arabic-700-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Tajawal; font-weight: 800; src: url(../fonts/tajawal-arabic-800-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Tajawal; font-weight: 900; src: url(../fonts/tajawal-arabic-900-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Tajawal; font-weight: 400; src: url(../fonts/tajawal-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: Tajawal; font-weight: 700; src: url(../fonts/tajawal-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: Tajawal; font-weight: 800; src: url(../fonts/tajawal-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: Tajawal; font-weight: 900; src: url(../fonts/tajawal-latin-900-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+
+:root {
+  /* Qirat brand */
+  --ink: #111114;
+  --ivory: #F6F4EF;
+  --gold: #C9A24B;
+  --gold-dark: #9C7A2E;
+  /* money colours */
+  --green: #1E9E57;
+  --red: #D8443C;
+  /* set dressing (Algerian interior) */
+  --wall: #F1E6D2;
+  --wall-shade: #E6D6BA;
+  --zellige-a: #1F7A74;
+  --zellige-b: #2E5C9A;
+  --wood: #8A5A35;
+  --wood-dark: #6B4226;
+  --floor: #D9C4A0;
+  --skin: #E7B48C;
+  --skin-dark: #C98E65;
+  --line: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ivory); }
+body { font-family: Tajawal, sans-serif; color: var(--ink); }
+
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage > svg.world { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+/* top badge — the series name */
+.badge {
+  position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--gold);
+  border: var(--line) solid var(--ink); border-radius: 999px;
+  padding: 14px 40px 10px; font-weight: 800; font-size: 44px; white-space: nowrap;
+  direction: rtl; box-shadow: 0 8px 0 rgba(17,17,20,.18);
+}
+.badge::before { content: "◆ "; font-size: 30px; vertical-align: 6px; }
+
+/* the white rounded caption card */
+.card {
+  position: absolute; left: 70px; right: 70px; bottom: 150px;
+  background: #fff; border: var(--line) solid var(--ink); border-radius: 44px;
+  padding: 34px 44px 26px; direction: rtl; text-align: center;
+  font-weight: 800; font-size: 64px; line-height: 1.25;
+  box-shadow: 0 14px 0 var(--ink);
+  opacity: 0; transform-origin: 50% 100%;
+}
+.card small { display: block; font-size: 42px; font-weight: 700; opacity: .75; margin-top: 6px; }
+.card .gold { color: var(--gold-dark); }
+.money { font-weight: 900; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.money.plus { color: var(--green); }
+.money.minus { color: var(--red); }
+
+/* floating money/number pill */
+.pill {
+  position: absolute; background: #fff; border: var(--line) solid var(--ink); border-radius: 999px;
+  padding: 14px 34px 8px; font-weight: 900; font-size: 60px; direction: ltr; white-space: nowrap;
+  box-shadow: 0 10px 0 var(--ink); opacity: 0;
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>قيراط — الميزان يبان فـ التيليفون</title>
+<link rel="stylesheet" href="../../engine/brand.css">
+<style>
+  /* phone (HTML so Arabic text shapes properly) */
+  #phone { position: absolute; left: 320px; top: 290px; width: 440px; height: 830px;
+    background: var(--ink); border: var(--line) solid var(--ink); border-radius: 64px; padding: 18px;
+    box-shadow: 0 18px 0 rgba(17,17,20,.25); opacity: 0; }
+  #phone .scr { width: 100%; height: 100%; background: var(--ivory); border-radius: 48px; overflow: hidden; direction: rtl; position: relative; }
+  #phone .hdr { background: var(--ink); color: var(--gold); font-weight: 900; font-size: 54px; text-align: center; padding: 40px 0 18px; }
+  #phone .hdr span { font-size: 30px; vertical-align: 10px; }
+  #phone .conn { margin: 26px auto 0; width: max-content; font-weight: 800; font-size: 30px; padding: 8px 22px 4px;
+    border: 4px solid var(--ink); border-radius: 999px; background: #fff; }
+  #phone .conn b { color: var(--green); }
+  #phone .lbl { text-align: center; font-weight: 700; font-size: 34px; margin-top: 34px; opacity: .7; }
+  #phone .weight { text-align: center; font-weight: 900; font-size: 118px; line-height: 1; margin-top: 4px; }
+  #phone .weight .n { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #phone .weight .u { font-size: 60px; color: var(--gold-dark); }
+  #phone .rows { margin: 34px 30px 0; border-top: 4px dashed rgba(17,17,20,.35); padding-top: 18px; }
+  #phone .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 800; font-size: 29px; margin: 12px 0; opacity: 0; }
+  #phone .row .v { direction: ltr; unicode-bidi: isolate; font-weight: 900; }
+  #phone .row.total { margin-top: 22px; background: #fff; border: 5px solid var(--ink); border-radius: 26px; padding: 18px 20px 10px; flex-direction: column; align-items: center; }
+  #phone .row.total .v { color: var(--green); font-size: 58px; white-space: nowrap; }
+
+  /* A5 invoice */
+  #invoice { position: absolute; left: 330px; top: 470px; width: 420px; height: 594px;
+    background: #fff; border: var(--line) solid var(--ink); border-radius: 18px; padding: 30px 30px 20px;
+    direction: rtl; box-shadow: 0 16px 0 var(--ink); opacity: 0; }
+  #invoice .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--ink); padding-bottom: 14px; }
+  #invoice .top .brand { font-weight: 900; font-size: 44px; color: var(--gold-dark); }
+  #invoice .top .a5 { font-weight: 900; font-size: 26px; border: 4px solid var(--ink); border-radius: 10px; padding: 4px 10px 0; direction: ltr; }
+  #invoice h3 { font-weight: 900; font-size: 40px; margin: 18px 0 8px; }
+  #invoice .l { display: flex; justify-content: space-between; font-weight: 700; font-size: 28px; padding: 10px 0 6px; border-bottom: 3px dashed rgba(17,17,20,.3); opacity: 0; }
+  #invoice .l .v { direction: ltr; unicode-bidi: isolate; font-weight: 900; }
+  #invoice .tot { margin-top: 22px; background: var(--ink); color: var(--ivory); border-radius: 16px; padding: 16px 18px 10px; display: flex; justify-content: space-between; font-weight: 900; font-size: 32px; opacity: 0; }
+  #invoice .tot .v { color: var(--gold); direction: ltr; unicode-bidi: isolate; }
+  #invoice .stamp { position: absolute; left: 26px; bottom: 26px; width: 120px; height: 120px; border: 6px solid var(--green); color: var(--green);
+    border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 28px; transform: rotate(-14deg); opacity: 0; }
+
+  /* end card */
+  #end { position: absolute; inset: 0; background: var(--ink); color: var(--ivory); direction: rtl; text-align: center; opacity: 0; }
+  #end .band { position: absolute; left: 0; right: 0; height: 70px; }
+  #end .logo { position: absolute; top: 560px; left: 0; right: 0; font-weight: 900; font-size: 230px; color: var(--gold); line-height: 1; }
+  #end .gem { position: absolute; top: 430px; left: 50%; width: 110px; margin-left: -55px; }
+  #end .tag { position: absolute; top: 860px; left: 80px; right: 80px; font-weight: 800; font-size: 60px; line-height: 1.35; }
+  #end .tag em { font-style: normal; color: var(--gold); }
+  #end .cta { position: absolute; top: 1150px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--ink);
+    border: var(--line) solid var(--ivory); border-radius: 999px; padding: 26px 70px 16px; font-weight: 900; font-size: 70px; white-space: nowrap; }
+  #end .sub { position: absolute; top: 1340px; left: 0; right: 0; font-weight: 700; font-size: 40px; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="world" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- zellige tile: 8-point star -->
+      <pattern id="zellige" width="96" height="96" patternUnits="userSpaceOnUse">
+        <rect width="96" height="96" fill="#FBF8F1"/>
+        <rect x="24" y="24" width="48" height="48" fill="var(--zellige-a)"/>
+        <rect x="24" y="24" width="48" height="48" fill="var(--zellige-a)" transform="rotate(45 48 48)"/>
+        <rect x="38" y="38" width="20" height="20" fill="var(--gold)" transform="rotate(45 48 48)"/>
+        <path d="M0,0 L14,0 L0,14Z M96,0 L82,0 L96,14Z M0,96 L14,96 L0,82Z M96,96 L82,96 L96,82Z" fill="var(--zellige-b)"/>
+        <rect width="96" height="96" fill="none" stroke="#111114" stroke-width="2" opacity=".25"/>
+      </pattern>
+      <pattern id="zelligeGold" width="70" height="70" patternUnits="userSpaceOnUse">
+        <rect width="70" height="70" fill="#111114"/>
+        <rect x="18" y="18" width="34" height="34" fill="var(--gold)"/>
+        <rect x="18" y="18" width="34" height="34" fill="var(--gold)" transform="rotate(45 35 35)"/>
+        <rect x="29" y="29" width="12" height="12" fill="#111114" transform="rotate(45 35 35)"/>
+      </pattern>
+    </defs>
+
+    <g id="world">
+      <!-- wall -->
+      <rect width="1080" height="1920" fill="var(--wall)"/>
+      <rect y="0" width="1080" height="40" fill="var(--wall-shade)"/>
+      <!-- moorish arch with jewellery display -->
+      <g id="arch">
+        <path d="M290,1040 L290,560 C290,420 400,330 540,300 C680,330 790,420 790,560 L790,1040 Z" fill="var(--wall-shade)" stroke="#111114" stroke-width="8"/>
+        <path d="M330,1040 L330,575 C330,460 420,385 540,358 C660,385 750,460 750,575 L750,1040 Z" fill="#2A2A30" stroke="#111114" stroke-width="6"/>
+        <!-- shelves -->
+        <rect x="350" y="640" width="380" height="14" fill="var(--wood)" stroke="#111114" stroke-width="5"/>
+        <rect x="350" y="820" width="380" height="14" fill="var(--wood)" stroke="#111114" stroke-width="5"/>
+        <!-- necklaces -->
+        <g fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round">
+          <path d="M390,520 Q430,610 470,520"/><circle cx="430" cy="585" r="10" fill="var(--gold)" stroke="#111114" stroke-width="3"/>
+          <path d="M500,500 Q540,620 580,500"/><circle cx="540" cy="580" r="14" fill="#D8443C" stroke="#111114" stroke-width="3"/>
+          <path d="M610,520 Q650,610 690,520"/><circle cx="650" cy="585" r="10" fill="var(--gold)" stroke="#111114" stroke-width="3"/>
+        </g>
+        <!-- bracelets & rings -->
+        <g fill="none" stroke="var(--gold)" stroke-width="9">
+          <ellipse cx="410" cy="790" rx="34" ry="18"/><ellipse cx="410" cy="776" rx="34" ry="18"/>
+          <ellipse cx="540" cy="790" rx="34" ry="18"/>
+          <ellipse cx="670" cy="790" rx="34" ry="18"/><ellipse cx="670" cy="776" rx="34" ry="18"/>
+        </g>
+        <g fill="var(--gold)" stroke="#111114" stroke-width="3">
+          <circle cx="420" cy="960" r="16"/><circle cx="500" cy="960" r="16"/><circle cx="580" cy="960" r="16"/><circle cx="660" cy="960" r="16"/>
+        </g>
+        <g id="glints" fill="#fff">
+          <path d="M455,470 l6,16 16,6 -16,6 -6,16 -6,-16 -16,-6 16,-6z"/>
+          <path d="M700,740 l5,12 12,5 -12,5 -5,12 -5,-12 -12,-5 12,-5z"/>
+        </g>
+      </g>
+      <!-- lamps -->
+      <g id="lamps" stroke="#111114" stroke-width="5">
+        <line x1="150" y1="40" x2="150" y2="250"/><path d="M110,250 L190,250 L170,330 L130,330 Z" fill="var(--gold)"/>
+        <line x1="930" y1="40" x2="930" y2="250"/><path d="M890,250 L970,250 L950,330 L910,330 Z" fill="var(--gold)"/>
+      </g>
+      <!-- zellige band -->
+      <rect x="-10" y="1060" width="1100" height="110" fill="url(#zellige)" stroke="#111114" stroke-width="6"/>
+    </g>
+
+    <!-- people -->
+    <g id="customer-pos" transform="translate(290,1260)"></g>
+    <g id="seller-pos" transform="translate(790,1250)"></g>
+
+    <!-- counter -->
+    <g id="counter">
+      <rect x="-10" y="1240" width="1100" height="700" fill="var(--wood)" stroke="#111114" stroke-width="6"/>
+      <rect x="-10" y="1222" width="1100" height="40" rx="8" fill="var(--wood-dark)" stroke="#111114" stroke-width="6"/>
+      <rect x="40" y="1300" width="1000" height="150" rx="20" fill="url(#zelligeGold)" stroke="#111114" stroke-width="6"/>
+    </g>
+
+    <!-- paper with hand calculations (scene 1) -->
+    <g id="paper" transform="translate(830,1150) rotate(-8)">
+      <rect x="-95" y="-70" width="190" height="135" rx="8" fill="#fff" stroke="#111114" stroke-width="5"/>
+      <g id="scribbles" fill="none" stroke="#3B3B44" stroke-width="5" stroke-linecap="round">
+        <path class="sc" d="M-70,-40 l30,0 m10,0 l20,0 m10,-6 l10,12 m0,-12 l-10,12 m20,-6 l25,0"/>
+        <path class="sc" d="M-70,-8 l45,0 m12,0 l8,0 m6,0 l40,0"/>
+        <path class="sc" d="M-70,24 l25,0 m10,0 l70,0"/>
+      </g>
+      <g id="xmark" stroke="var(--red)" stroke-width="10" stroke-linecap="round" style="opacity:0">
+        <path d="M-60,-50 L60,45 M60,-50 L-60,45"/>
+      </g>
+    </g>
+    <!-- pencil -->
+    <g id="pencil" transform="translate(880,1120) rotate(30)">
+      <rect x="-8" y="-70" width="16" height="90" fill="var(--gold)" stroke="#111114" stroke-width="4"/>
+      <path d="M-8,20 L0,40 L8,20 Z" fill="#F1D7B0" stroke="#111114" stroke-width="4"/>
+      <rect x="-8" y="-82" width="16" height="14" fill="#E98C7A" stroke="#111114" stroke-width="4"/>
+    </g>
+
+    <!-- digital scale -->
+    <g id="scale" transform="translate(470,1150)">
+      <ellipse cx="0" cy="-12" rx="105" ry="20" fill="#C9CCD4" stroke="#111114" stroke-width="6"/>
+      <rect x="-14" y="-12" width="28" height="22" fill="#9AA0AC" stroke="#111114" stroke-width="5"/>
+      <rect x="-120" y="8" width="240" height="70" rx="16" fill="#E9EBF0" stroke="#111114" stroke-width="6"/>
+      <rect x="-80" y="22" width="160" height="42" rx="8" fill="#1B2A22" stroke="#111114" stroke-width="4"/>
+      <text id="scale-num" x="0" y="56" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="36" fill="#7CF2A8">0.00</text>
+      <!-- the ring on the plate -->
+      <g id="ring"><ellipse cx="0" cy="-30" rx="30" ry="14" fill="none" stroke="var(--gold)" stroke-width="11"/>
+        <ellipse cx="0" cy="-30" rx="30" ry="14" fill="none" stroke="#111114" stroke-width="2" opacity=".5"/>
+        <path d="M-10,-48 l10,-14 10,14z" fill="#9BD9F2" stroke="#111114" stroke-width="3"/></g>
+      <!-- connection waves -->
+      <g id="waves" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round">
+        <path class="wv" d="M-40,-70 Q0,-100 40,-70"/>
+        <path class="wv" d="M-70,-95 Q0,-140 70,-95"/>
+        <path class="wv" d="M-100,-120 Q0,-180 100,-120"/>
+      </g>
+    </g>
+
+    <!-- sparkles (scene 4) -->
+    <g id="sparkles" fill="var(--gold)" stroke="#111114" stroke-width="4" style="opacity:0">
+      <path d="M200,560 l10,26 26,10 -26,10 -10,26 -10,-26 -26,-10 26,-10z"/>
+      <path d="M880,520 l12,30 30,12 -30,12 -12,30 -12,-30 -30,-12 30,-12z"/>
+      <path d="M150,980 l8,20 20,8 -20,8 -8,20 -8,-20 -20,-8 20,-8z"/>
+      <path d="M940,960 l8,20 20,8 -20,8 -8,20 -8,-20 -20,-8 20,-8z"/>
+    </g>
+  </svg>
+
+  <div class="badge" id="badge">حكايات الصاغة</div>
+
+  <div class="pill" id="loss" style="left:690px; top:930px;"><span class="money minus">−4 500 DA</span></div>
+
+  <div id="phone"><div class="scr">
+    <div class="hdr"><span>◆</span> قيراط</div>
+    <div class="conn" id="conn"><b>●</b> الميزان متّصل</div>
+    <div class="lbl">الوزن</div>
+    <div class="weight"><span class="n" id="w">0.00</span> <span class="u">غ</span></div>
+    <div class="rows">
+      <div class="row" id="r1"><span>ذهب 18 قيراط</span><span class="v">750‰</span></div>
+      <div class="row" id="r2"><span>سعر الغرام</span><span class="v">18 500 DA</span></div>
+      <div class="row total" id="r3"><span>المجموع</span><span class="v" id="total">0 DA</span></div>
+    </div>
+  </div></div>
+
+  <div id="invoice">
+    <div class="top"><span class="brand">◆ قيراط</span><span class="a5">A5</span></div>
+    <h3>فاتورة بيع</h3>
+    <div class="l" id="i1"><span>خاتم ذهب 18</span><span class="v">1</span></div>
+    <div class="l" id="i2"><span>الوزن</span><span class="v">12.40 g</span></div>
+    <div class="l" id="i3"><span>سعر الغرام</span><span class="v">18 500 DA</span></div>
+    <div class="tot" id="i4"><span>المجموع</span><span class="v">229 400 DA</span></div>
+    <div class="stamp" id="stamp">✓</div>
+  </div>
+
+  <div class="card" id="c1">كل نهار نفس الحكاية…<small>يوزن، يكتب، ويحسب بالكريون</small></div>
+  <div class="card" id="c2">غلطة وحدة فـ الحساب<br><span class="money minus">−4 500 DA</span></div>
+  <div class="card" id="c3">مع <span class="gold">قيراط</span><br>الميزان يبان فـ التيليفون</div>
+  <div class="card" id="c4">كل غرام بحسابو<small>الوزن × السعر = المجموع، وحدو</small></div>
+  <div class="card" id="c5">الفاتورة A5 تخرج فـ ثانية<small>مرتّبة، واضحة، وفيها كلّش</small></div>
+
+  <div id="end">
+    <svg class="band" style="top:120px" viewBox="0 0 1080 70" preserveAspectRatio="none"><rect width="1080" height="70" fill="url(#zelligeGold)"/></svg>
+    <svg class="gem" viewBox="0 0 100 90"><path d="M20,5 L80,5 L98,30 L50,86 L2,30 Z" fill="var(--gold)" stroke="#F6F4EF" stroke-width="5" stroke-linejoin="round"/><path d="M2,30 L98,30 M35,5 L50,86 L65,5" fill="none" stroke="#111114" stroke-width="4"/></svg>
+    <div class="logo">قيراط</div>
+    <div class="tag">الميزان، الحساب والفاتورة<br><em>فـ تيليفونك</em></div>
+    <div class="cta" id="cta">حمّلو اليوم</div>
+    <div class="sub">تطبيق الصاغة فـ الجزائر</div>
+    <svg class="band" style="bottom:120px" viewBox="0 0 1080 70" preserveAspectRatio="none"><rect width="1080" height="70" fill="url(#zelligeGold)"/></svg>
+  </div>
+</div>
+
+<script src="../../engine/timeline.js"></script>
+<script src="../../engine/characters.js"></script>
+<script>
+  // ---- cast ----
+  document.getElementById('seller-pos').innerHTML = Chars.person('seller', { shirt: '#ffffff', vest: '#1F3B57', moustache: true, hair: '#2A2220', width: 310 });
+  document.getElementById('customer-pos').innerHTML = Chars.person('cust', { shirt: '#B4436C', hijab: '#1F7A74', width: 280 });
+
+  const { seg, lerp, ease, popInOut, count, bob, $, setAttr, clamp } = TL;
+  const scribbles = [...document.querySelectorAll('.sc')];
+  scribbles.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.dataset.len = L; });
+  const waves = [...document.querySelectorAll('.wv')];
+
+  // ---- timing (seconds) — matches voice/script.md ----
+  const T = { s2: 6.0, s3: 11.5, s4: 17.0, s5: 21.5, end: 25.0 };
+
+  TL.scene({ duration: T.end, update(t) {
+    // --- people: idle bob + where they stand
+    const aside = ease.inOut(seg(t, T.s2, T.s2 + .6));              // step aside for the phone
+    const back = ease.inOut(seg(t, T.s4, T.s4 + .6)) * .5;          // half-way back for the invoice
+    const k = aside - back;
+    setAttr('#customer-pos', 'transform', `translate(${lerp(290, 165, k)},${1260 + bob(t, 4, 1.1)})`);
+    setAttr('#seller-pos', 'transform', `translate(${lerp(790, 925, k)},${1250 + bob(t, 4, 1.1, .7)})`);
+
+    // seller leans head to the scale and frowns in scene 1
+    const lean = t < T.s2 ? Math.sin(seg(t, .3, 1.2) * Math.PI / 2) * -9 : lerp(-9, 0, seg(t, T.s2, T.s2 + .5));
+    setAttr('#seller-head', 'transform', `rotate(${lean} 0 -260)`);
+    const custTilt = t > T.s4 ? Math.sin(t * 3) * 3 : 0;
+    setAttr('#cust-head', 'transform', `rotate(${custTilt} 0 -260)`);
+
+    let sMood = 'smile', cMood = 'smile';
+    if (t > 1.2 && t < T.s2) sMood = 'worry';
+    if (t > 3.3 && t < T.s2) cMood = 'worry';
+    if (t > T.s2 + .8) sMood = 'big';
+    if (t > T.s3 + 2.5) cMood = 'big';
+    Chars.face('seller', t, { mood: sMood, sweat: t > 3.2 && t < T.s2, blinkPhase: .4 });
+    Chars.face('cust', t, { mood: cMood, blinkPhase: 1.7 });
+
+    // --- scene 1: hand calculation and the mistake
+    const p1 = $('#paper'), pen = $('#pencil');
+    const s1out = seg(t, T.s2, T.s2 + .4);
+    p1.style.opacity = pen.style.opacity = String(1 - s1out);
+    scribbles.forEach((p, i) => {
+      const q = seg(t, 1.0 + i * .65, 1.6 + i * .65);
+      p.style.strokeDashoffset = String(p.dataset.len * (1 - q));
+    });
+    const writing = t > 1.0 && t < 3.0;
+    setAttr('#pencil', 'transform', `translate(${880 + (writing ? Math.sin(t * 18) * 14 : 0)},${1120 + (writing ? Math.cos(t * 9) * 6 : 0)}) rotate(30)`);
+    $('#xmark').style.opacity = t > 3.3 ? String(clamp((t - 3.3) * 5)) : '0';
+    popInOut('#loss', t, 3.6, 5.7, { from: 'up' });
+    $('#loss').style.marginTop = `${bob(t, 8, 1.4)}px`;
+
+    // scale display: flickers while weighing, settles at 12.40
+    let num = '0.00';
+    if (t > .5) num = t < 1.4 ? (8 + ((t * 37) % 5)).toFixed(2) : '12.40';
+    setAttr('#scale-num', 'textContent', num); $('#scale-num').textContent = num;
+    setAttr('#ring', 'transform', `translate(0,${lerp(-60, 0, ease.out(seg(t, .2, .6)))})`);
+    $('#ring').style.opacity = t > .2 ? '1' : '0';
+
+    // --- scene 2: phone + connection
+    waves.forEach((w, i) => {
+      const on = t > T.s2 + .3 && t < T.s3 + .5;
+      const ph = ((t * 1.6) - i * .33) % 1;
+      w.style.opacity = on ? String(ph < .6 ? 1 - ph / .6 : 0) : '0';
+    });
+    const phIn = ease.back(seg(t, T.s2 + .2, T.s2 + .8));
+    const phOut = ease.in(seg(t, T.s4, T.s4 + .45));
+    const phone = $('#phone');
+    phone.style.opacity = t > T.s2 + .2 && t < T.s4 + .45 ? '1' : '0';
+    phone.style.transform = `translateY(${lerp(1300, 0, phIn) + lerp(0, 1300, phOut)}px) rotate(${lerp(8, 0, phIn)}deg)`;
+    popInOut('#conn', t, T.s2 + 1.0, null, { from: 'scale' });
+    count('#w', t, T.s2 + 1.4, T.s2 + 2.6, 0, 12.40, { dec: 2 });
+
+    // --- scene 3: price × weight = total
+    popInOut('#r1', t, T.s3 + .1, null, { from: 'up' });
+    popInOut('#r2', t, T.s3 + .6, null, { from: 'up' });
+    popInOut('#r3', t, T.s3 + 1.2, null, { from: 'scale' });
+    count('#total', t, T.s3 + 1.5, T.s3 + 3.3, 0, 229400, { suffix: ' DA' });
+
+    // --- scene 4: A5 invoice
+    const inv = $('#invoice');
+    const invIn = ease.back(seg(t, T.s4 + .3, T.s4 + .9));
+    const invOut = seg(t, T.s5, T.s5 + .3);
+    inv.style.opacity = t > T.s4 + .3 && t < T.s5 + .3 ? '1' : '0';
+    inv.style.transform = `translateY(${lerp(700, 0, invIn)}px) rotate(${lerp(-10, -2, invIn)}deg)`;
+    ['#i1', '#i2', '#i3'].forEach((s, i) => popInOut(s, t, T.s4 + 1.0 + i * .25, null, { from: 'up' }));
+    popInOut('#i4', t, T.s4 + 1.9, null, { from: 'scale' });
+    popInOut('#stamp', t, T.s4 + 2.5, null, { from: 'scale', base: 'rotate(-14deg)' });
+    const sp = $('#sparkles');
+    sp.style.opacity = t > T.s4 + 2.4 && t < T.s5 ? String(.6 + .4 * Math.sin(t * 8)) : '0';
+
+    // --- captions
+    popInOut('#c1', t, .4, 3.0, { from: 'up' });
+    popInOut('#c2', t, 3.3, 5.7, { from: 'up' });
+    popInOut('#c3', t, T.s2 + .9, T.s3 - .3, { from: 'up' });
+    popInOut('#c4', t, T.s3 + .4, T.s4 - .3, { from: 'up' });
+    popInOut('#c5', t, T.s4 + .6, T.s5 - .3, { from: 'up' });
+
+    // --- end card
+    const e = seg(t, T.s5, T.s5 + .5);
+    $('#end').style.opacity = String(e);
+    $('#end').style.clipPath = `circle(${lerp(0, 150, ease.out(e))}% at 50% 60%)`;
+    popInOut('#cta', t, T.s5 + .9, null, { from: 'scale', base: 'translateX(-50%)' });
+    $('#cta').style.transform += ` scale(${1 + Math.max(0, Math.sin((t - T.s5) * 5)) * .04})`;
+    $('#badge').style.opacity = t < T.s5 + .3 ? '1' : '0';
+  }});
+</script>
+</body>
+</html>
