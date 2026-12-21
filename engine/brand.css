@@ -39,7 +39,7 @@ body { font-family: Tajawal, sans-serif; color: var(--ink); }
 
 /* top badge — the series name */
 .badge {
-  position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 190px; left: 50%; transform: translateX(-50%);
   background: var(--ink); color: var(--gold);
   border: var(--line) solid var(--ink); border-radius: 999px;
   padding: 14px 40px 10px; font-weight: 800; font-size: 44px; white-space: nowrap;
@@ -49,7 +49,8 @@ body { font-family: Tajawal, sans-serif; color: var(--ink); }
 
 /* the white rounded caption card */
 .card {
-  position: absolute; left: 70px; right: 70px; bottom: 150px;
+  /* bottom 330px: stays above the TikTok/Reels caption + buttons zone */
+  position: absolute; left: 90px; right: 150px; bottom: 330px;
   background: #fff; border: var(--line) solid var(--ink); border-radius: 44px;
   padding: 34px 44px 26px; direction: rtl; text-align: center;
   font-weight: 800; font-size: 64px; line-height: 1.25;

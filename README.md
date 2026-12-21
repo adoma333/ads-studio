@@ -1,8 +1,9 @@
 # ads-studio
 
-Short vertical flat-cartoon ads for our Algerian apps, all in one brand style. The how-to is in `SKILL.md`.
+Short vertical flat-cartoon ads for our Algerian apps, all in one brand style.
+Skills: `skills/ads-studio` (video) and `skills/darja` (Algerian Darja). Reference ad: `ads/qirat-main`.
 
 ```
-node engine/render.mjs ads/qirat-mizan/scene.html out/qirat-mizan_silent.mp4
+node engine/render.mjs ads/qirat-main/scene.html out/qirat-main_silent.mp4
 ```
 Needs: Node 18+, Playwright with Chromium, ffmpeg. Voice (optional): `pip install edge-tts`.

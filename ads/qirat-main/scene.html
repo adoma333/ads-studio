@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>قيراط — كل غرام بحسابو</title>
+<link rel="stylesheet" href="../../engine/brand.css">
+<style>
+  .num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  /* S1 — price board (the hook) */
+  #board { position: absolute; left: 170px; right: 170px; top: 330px; background: var(--ink); color: var(--ivory);
+    border: var(--line) solid var(--ink); border-radius: 34px; padding: 26px 30px 18px; direction: rtl; text-align: center;
+    box-shadow: 0 14px 0 rgba(17,17,20,.3); opacity: 0; }
+  #board .t { font-weight: 800; font-size: 38px; color: var(--gold); }
+  #board .v { font-weight: 900; font-size: 96px; line-height: 1.1; }
+  #board .v .up { color: #3DDC84; font-size: 70px; }
+  #board .s { font-weight: 700; font-size: 30px; opacity: .7; }
+
+  /* S2 — the old notebook (كايي) */
+  #kayi { position: absolute; left: 70px; top: 1030px; width: 400px; height: 300px; background: #FFFDF5;
+    border: var(--line) solid var(--ink); border-radius: 14px; direction: rtl; padding: 22px 28px; opacity: 0;
+    background-image: repeating-linear-gradient(#FFFDF5 0 50px, #B9D4F0 50px 53px); background-position: 0 12px;
+    box-shadow: 0 12px 0 var(--ink); }
+  #kayi::before { content: ""; position: absolute; right: 64px; top: 0; bottom: 0; width: 3px; background: #E98C7A; }
+  #kayi .ln { font-weight: 700; font-size: 34px; height: 50px; line-height: 56px; color: #2B3A67; white-space: nowrap; overflow: hidden; }
+  #kayi .ln b { color: var(--red); font-weight: 900; }
+
+  /* S3 — logo reveal */
+  #reveal { position: absolute; inset: 0; background: var(--ink); opacity: 0; direction: rtl; text-align: center; }
+  #reveal svg { position: absolute; left: 50%; top: 560px; width: 420px; margin-left: -210px; }
+  #reveal .name { position: absolute; top: 960px; left: 0; right: 0; font-weight: 900; font-size: 210px; color: #E2BE64; line-height: 1; }
+  #reveal .latin { position: absolute; top: 1210px; left: 0; right: 0; font-weight: 700; font-size: 40px; color: var(--ivory); letter-spacing: 14px; direction: ltr; opacity: .8; }
+
+  /* S4 — phone with the voice assistant */
+  #phone { position: absolute; left: 300px; top: 330px; width: 480px; height: 900px; background: var(--ink);
+    border: var(--line) solid var(--ink); border-radius: 66px; padding: 18px; box-shadow: 0 18px 0 rgba(17,17,20,.25); opacity: 0; }
+  #phone .scr { width: 100%; height: 100%; background: var(--ivory); border-radius: 50px; overflow: hidden; direction: rtl; position: relative; }
+  #phone .hdr { background: var(--ink); color: #E2BE64; font-weight: 900; font-size: 46px; text-align: center; padding: 34px 0 14px; border-bottom: 5px solid var(--gold); }
+  #phone .price { margin: 18px 22px 0; background: var(--ink); color: var(--ivory); border-radius: 24px; padding: 14px 20px 8px;
+    display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 26px; }
+  #phone .price .num { color: #E2BE64; font-weight: 900; font-size: 34px; }
+  #phone .rcpt { margin: 22px 22px 0; background: #fff; border: 5px solid var(--ink); border-radius: 28px; padding: 18px 22px 10px; opacity: 0; }
+  #phone .ok { color: var(--green); font-weight: 900; font-size: 40px; text-align: center; }
+  #phone .r { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; font-weight: 800; font-size: 26px; padding: 10px 0 6px; border-bottom: 3px dashed rgba(17,17,20,.25); opacity: 0; }
+  #phone .r:last-child { border: 0; }
+  #phone .r .num { font-weight: 900; }
+  #phone .r.tot .num { color: var(--green); font-size: 34px; }
+  #phone .r.cr .num { color: #C27A00; font-size: 30px; }
+  #phone .mic { position: absolute; bottom: 34px; left: 50%; width: 130px; height: 130px; margin-left: -65px; border-radius: 50%;
+    background: var(--gold); border: 6px solid var(--ink); display: grid; place-items: center; }
+  #phone .ring { position: absolute; bottom: 34px; left: 50%; width: 130px; height: 130px; margin-left: -65px; border-radius: 50%; border: 6px solid var(--gold); opacity: 0; }
+  #phone .wave { position: absolute; bottom: 190px; left: 0; right: 0; display: flex; gap: 10px; justify-content: center; height: 80px; align-items: center; }
+  #phone .wave i { display: block; width: 12px; height: 20px; background: var(--ink); border-radius: 6px; }
+
+  /* speech bubble from the jeweller */
+  #bubble { position: absolute; right: 60px; left: 200px; top: 1262px; background: #fff; border: var(--line) solid var(--ink);
+    border-radius: 36px; padding: 22px 28px 14px; direction: rtl; font-weight: 800; font-size: 40px; line-height: 1.3;
+    box-shadow: 0 10px 0 var(--ink); opacity: 0; }
+  #bubble::after { content: ""; position: absolute; right: 90px; top: -34px; width: 40px; height: 40px; background: #fff;
+    border-right: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); transform: rotate(225deg) skew(10deg,10deg); }
+  #bubble .w { opacity: .15; }
+  #bubble .w.on { opacity: 1; }
+
+  /* S5 — the «never at a loss» rule */
+  #rule { position: absolute; left: 110px; right: 110px; top: 330px; background: #fff; border: var(--line) solid var(--ink);
+    border-radius: 40px; padding: 30px 36px 22px; direction: rtl; box-shadow: 0 16px 0 var(--ink); opacity: 0; }
+  #rule h4 { font-weight: 900; font-size: 46px; text-align: center; }
+  #rule h4 em { font-style: normal; color: var(--gold-dark); }
+  #rule .mk { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 32px; margin-top: 10px; }
+  #rule .mk .num { color: var(--red); font-weight: 900; font-size: 44px; }
+  #rule .rr { display: flex; justify-content: space-between; font-weight: 800; font-size: 32px; padding: 10px 0 4px; border-bottom: 3px dashed rgba(17,17,20,.25); opacity: 0; }
+  #rule .rr .num { font-weight: 900; }
+  #rule .sum { margin-top: 16px; background: var(--ink); color: var(--ivory); border-radius: 24px; padding: 18px 22px 10px; display: flex;
+    justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 34px; opacity: 0; }
+  #rule .sum .num { color: #3DDC84; font-size: 54px; }
+  #rule .shield { position: absolute; left: -26px; top: -30px; width: 96px; opacity: 0; }
+
+  /* S6 — everything else */
+  #dim { position: absolute; inset: 0; background: rgba(17,17,20,.62); opacity: 0; }
+  #feats { position: absolute; left: 80px; right: 80px; top: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; direction: rtl; }
+  #feats .f { background: #fff; border: var(--line) solid var(--ink); border-radius: 34px; padding: 26px 20px 18px; text-align: center;
+    box-shadow: 0 12px 0 var(--gold); opacity: 0; }
+  #feats .f .i { font-size: 74px; line-height: 1.1; font-family: 'Noto Color Emoji', sans-serif; }
+  #feats .f .x { font-weight: 800; font-size: 36px; line-height: 1.25; margin-top: 6px; }
+
+  /* S7 — end card */
+  #end { position: absolute; inset: 0; background: var(--ink); color: var(--ivory); direction: rtl; text-align: center; opacity: 0; }
+  #end .band { position: absolute; left: 0; right: 0; height: 64px; }
+  #end .logo { position: absolute; top: 290px; left: 50%; width: 280px; margin-left: -140px; }
+  #end .name { position: absolute; top: 560px; left: 0; right: 0; font-weight: 900; font-size: 190px; color: #E2BE64; line-height: 1; }
+  #end .latin { position: absolute; top: 770px; left: 0; right: 0; font-weight: 700; font-size: 34px; letter-spacing: 12px; direction: ltr; opacity: .75; }
+  #end .offer { position: absolute; top: 870px; left: 90px; right: 90px; font-weight: 800; font-size: 58px; line-height: 1.35; }
+  #end .offer em { font-style: normal; color: #E2BE64; }
+  #end .cta { position: absolute; top: 1080px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--ink);
+    border: var(--line) solid var(--ivory); border-radius: 999px; padding: 28px 64px 18px; font-weight: 900; font-size: 66px; white-space: nowrap; box-shadow: 0 12px 0 #8A6514; }
+  #end .hand { position: absolute; top: 1260px; left: 50%; margin-left: -45px; font-size: 90px; font-family: 'Noto Color Emoji', sans-serif; }
+  #end .wa { position: absolute; top: 1400px; left: 0; right: 0; font-weight: 800; font-size: 40px; }
+  #end .wa .num { color: #3DDC84; }
+  #end .slogan { position: absolute; top: 1480px; left: 0; right: 0; font-weight: 700; font-size: 36px; opacity: .6; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="world" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="zellige" width="96" height="96" patternUnits="userSpaceOnUse">
+        <rect width="96" height="96" fill="#FBF8F1"/>
+        <rect x="24" y="24" width="48" height="48" fill="var(--zellige-a)"/>
+        <rect x="24" y="24" width="48" height="48" fill="var(--zellige-a)" transform="rotate(45 48 48)"/>
+        <rect x="38" y="38" width="20" height="20" fill="var(--gold)" transform="rotate(45 48 48)"/>
+        <path d="M0,0 L14,0 L0,14Z M96,0 L82,0 L96,14Z M0,96 L14,96 L0,82Z M96,96 L82,96 L96,82Z" fill="var(--zellige-b)"/>
+        <rect width="96" height="96" fill="none" stroke="#111114" stroke-width="2" opacity=".25"/>
+      </pattern>
+      <pattern id="zelligeGold" width="70" height="70" patternUnits="userSpaceOnUse">
+        <rect width="70" height="70" fill="#111114"/>
+        <rect x="18" y="18" width="34" height="34" fill="var(--gold)"/>
+        <rect x="18" y="18" width="34" height="34" fill="var(--gold)" transform="rotate(45 35 35)"/>
+        <rect x="29" y="29" width="12" height="12" fill="#111114" transform="rotate(45 35 35)"/>
+      </pattern>
+      <linearGradient id="ingot" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F1DA9A"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8F6A1F"/>
+      </linearGradient>
+      <symbol id="logo" viewBox="0 0 100 100">
+        <path d="M8 74 L24 34 L76 34 L92 74 Z" fill="url(#ingot)" stroke="#111114" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M24 34 L76 34 L71 42 L29 42 Z" fill="#F6E2A8" opacity=".6"/>
+        <rect x="36" y="48" width="28" height="18" rx="4" fill="none" stroke="#5B4214" stroke-width="2.4"/>
+        <text x="50" y="61.5" font-family="Tajawal" font-weight="800" font-size="12.5" fill="#5B4214" text-anchor="middle">18K</text>
+      </symbol>
+    </defs>
+
+    <g id="world">
+      <rect width="1080" height="1920" fill="var(--wall)"/>
+      <rect y="0" width="1080" height="40" fill="var(--wall-shade)"/>
+      <!-- wall details: a framed certificate and a clock (small things that make it a real shop) -->
+      <g stroke="#111114" stroke-width="5">
+        <rect x="70" y="470" width="150" height="190" rx="6" fill="#FFFDF5"/>
+        <rect x="88" y="490" width="114" height="150" fill="none" stroke-width="3" stroke="var(--gold)"/>
+        <circle cx="145" cy="610" r="14" fill="var(--red)" stroke-width="3"/>
+        <circle cx="940" cy="560" r="70" fill="#FFFDF5"/>
+        <line id="clock-m" x1="940" y1="560" x2="940" y2="508" stroke-width="7" stroke-linecap="round"/>
+        <line id="clock-h" x1="940" y1="560" x2="972" y2="560" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="940" cy="560" r="6" fill="#111114"/>
+      </g>
+      <g id="arch">
+        <path d="M290,1040 L290,560 C290,420 400,330 540,300 C680,330 790,420 790,560 L790,1040 Z" fill="var(--wall-shade)" stroke="#111114" stroke-width="8"/>
+        <path d="M330,1040 L330,575 C330,460 420,385 540,358 C660,385 750,460 750,575 L750,1040 Z" fill="#2A2A30" stroke="#111114" stroke-width="6"/>
+        <rect x="350" y="640" width="380" height="14" fill="var(--wood)" stroke="#111114" stroke-width="5"/>
+        <rect x="350" y="820" width="380" height="14" fill="var(--wood)" stroke="#111114" stroke-width="5"/>
+        <g fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round">
+          <path d="M390,520 Q430,610 470,520"/><circle cx="430" cy="585" r="10" fill="var(--gold)" stroke="#111114" stroke-width="3"/>
+          <path d="M500,500 Q540,620 580,500"/><circle cx="540" cy="580" r="14" fill="#D8443C" stroke="#111114" stroke-width="3"/>
+          <path d="M610,520 Q650,610 690,520"/><circle cx="650" cy="585" r="10" fill="var(--gold)" stroke="#111114" stroke-width="3"/>
+        </g>
+        <g fill="none" stroke="var(--gold)" stroke-width="9">
+          <ellipse cx="410" cy="790" rx="34" ry="18"/><ellipse cx="410" cy="776" rx="34" ry="18"/>
+          <ellipse cx="540" cy="790" rx="34" ry="18"/>
+          <ellipse cx="670" cy="790" rx="34" ry="18"/><ellipse cx="670" cy="776" rx="34" ry="18"/>
+        </g>
+        <!-- small price tags hanging from the bracelets (الإتيكيتة تاع الذيل) -->
+        <g stroke="#111114" stroke-width="3" fill="#fff">
+          <line x1="410" y1="806" x2="410" y2="830"/><rect x="396" y="830" width="28" height="20" rx="3"/>
+          <line x1="670" y1="806" x2="670" y2="830"/><rect x="656" y="830" width="28" height="20" rx="3"/>
+        </g>
+        <g fill="var(--gold)" stroke="#111114" stroke-width="3">
+          <circle cx="420" cy="960" r="16"/><circle cx="500" cy="960" r="16"/><circle cx="580" cy="960" r="16"/><circle cx="660" cy="960" r="16"/>
+        </g>
+        <g id="glints" fill="#fff">
+          <path id="g1" d="M455,470 l6,16 16,6 -16,6 -6,16 -6,-16 -16,-6 16,-6z"/>
+          <path id="g2" d="M700,740 l5,12 12,5 -12,5 -5,12 -5,-12 -12,-5 12,-5z"/>
+          <path id="g3" d="M520,930 l5,12 12,5 -12,5 -5,12 -5,-12 -12,-5 12,-5z"/>
+        </g>
+      </g>
+      <g id="lamps" stroke="#111114" stroke-width="5">
+        <line x1="150" y1="40" x2="150" y2="250"/><path id="lampL" d="M110,250 L190,250 L170,330 L130,330 Z" fill="var(--gold)"/>
+        <line x1="930" y1="40" x2="930" y2="250"/><path id="lampR" d="M890,250 L970,250 L950,330 L910,330 Z" fill="var(--gold)"/>
+      </g>
+      <rect x="-10" y="1060" width="1100" height="110" fill="url(#zellige)" stroke="#111114" stroke-width="6"/>
+    </g>
+
+    <g id="customer-pos" transform="translate(290,1260)"></g>
+    <g id="seller-pos" transform="translate(790,1250)"></g>
+
+    <g id="counter">
+      <rect x="-10" y="1240" width="1100" height="700" fill="var(--wood)" stroke="#111114" stroke-width="6"/>
+      <rect x="-10" y="1222" width="1100" height="40" rx="8" fill="var(--wood-dark)" stroke="#111114" stroke-width="6"/>
+      <!-- wood grain: three thin lines, nobody notices them but the counter looks flat without -->
+      <g stroke="#6B4226" stroke-width="4" fill="none" opacity=".6">
+        <path d="M60,1600 q120,-14 240,0 t240,0"/><path d="M520,1700 q120,-14 240,0 t240,0"/><path d="M30,1820 q160,-16 320,0"/>
+      </g>
+      <rect x="40" y="1300" width="1000" height="150" rx="20" fill="url(#zelligeGold)" stroke="#111114" stroke-width="6"/>
+    </g>
+
+    <!-- S2 props on the counter -->
+    <g id="calc" transform="translate(830,1160) rotate(6)">
+      <rect x="-70" y="-80" width="140" height="160" rx="16" fill="#3B3B44" stroke="#111114" stroke-width="5"/>
+      <rect x="-52" y="-62" width="104" height="38" rx="6" fill="#B8D8A8" stroke="#111114" stroke-width="4"/>
+      <text id="calc-num" x="44" y="-33" text-anchor="end" font-family="Tajawal" font-weight="900" font-size="28" fill="#111114">0</text>
+      <g fill="#F6F4EF" stroke="#111114" stroke-width="3">
+        <rect x="-50" y="-12" width="26" height="20" rx="4"/><rect x="-13" y="-12" width="26" height="20" rx="4"/><rect x="24" y="-12" width="26" height="20" rx="4" fill="var(--gold)"/>
+        <rect x="-50" y="16" width="26" height="20" rx="4"/><rect x="-13" y="16" width="26" height="20" rx="4"/><rect x="24" y="16" width="26" height="20" rx="4"/>
+        <rect x="-50" y="44" width="26" height="20" rx="4"/><rect x="-13" y="44" width="26" height="20" rx="4"/><rect x="24" y="44" width="26" height="20" rx="4" fill="var(--red)"/>
+      </g>
+    </g>
+    <g id="papers" fill="#fff" stroke="#111114" stroke-width="4">
+      <g class="pp"><rect x="-40" y="-28" width="80" height="56" rx="4"/><path d="M-26,-10 h40 M-26,4 h52 M-26,16 h30" stroke-width="3" opacity=".5"/></g>
+      <g class="pp"><rect x="-36" y="-26" width="72" height="52" rx="4"/><path d="M-22,-8 h36 M-22,6 h44" stroke-width="3" opacity=".5"/></g>
+      <g class="pp"><rect x="-34" y="-24" width="68" height="48" rx="4"/><path d="M-20,-6 h40 M-20,8 h26" stroke-width="3" opacity=".5"/></g>
+      <g class="pp"><rect x="-30" y="-22" width="60" height="44" rx="4"/><path d="M-18,-4 h36" stroke-width="3" opacity=".5"/></g>
+    </g>
+  </svg>
+
+  <div class="badge" id="badge">حكايات الصاغة</div>
+
+  <div id="board">
+    <div class="t">سومة 18 اليوم · السكوار</div>
+    <div class="v"><span class="up" id="up">▲</span> <span class="num" id="bp">23 000</span></div>
+    <div class="s">دينار للغرام</div>
+  </div>
+  <div class="pill" id="loss" style="left:600px; top:760px;"><span class="money minus">−1 400 DA/g</span></div>
+
+  <div id="kayi">
+    <div class="ln" id="k1">فاطمة … 3 ملاين؟</div>
+    <div class="ln" id="k2">علي … <b>؟؟</b></div>
+    <div class="ln" id="k3">كريمة … خلّصت؟</div>
+    <div class="ln" id="k4"><b>✗</b> 8.4 × 23 … = ؟</div>
+  </div>
+
+  <div id="phone"><div class="scr">
+    <div class="hdr">قيراط</div>
+    <div class="price"><span>18 اليوم</span><span class="num">24 400 DA</span></div>
+    <div class="rcpt" id="rcpt">
+      <div class="ok">✓ تقيّدت</div>
+      <div class="r" id="p1"><span>سلسلة 18 · رقم 12</span><span class="num">8.40 g</span></div>
+      <div class="r tot" id="p2"><span>المجموع</span><span class="num" id="ptot">0 DA</span></div>
+      <div class="r" id="p3"><span>خلّصت</span><span class="num">20 000 DA</span></div>
+      <div class="r cr" id="p4"><span>كريدي · فاطمة</span><span class="num">185 000 DA</span></div>
+    </div>
+    <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+    <div class="mic"><svg width="60" height="74" viewBox="0 0 60 74"><rect x="16" y="2" width="28" height="44" rx="14" fill="#111114"/><path d="M6,32 q0,24 24,24 q24,0 24,-24 M30,56 v14 M16,70 h28" fill="none" stroke="#111114" stroke-width="6" stroke-linecap="round"/></svg></div>
+  </div></div>
+  <div id="bubble"></div>
+
+  <div id="rule">
+    <svg class="shield" id="shield" viewBox="0 0 100 110"><path d="M50,4 L92,20 L92,52 C92,80 72,98 50,106 C28,98 8,80 8,52 L8,20 Z" fill="var(--green)" stroke="#111114" stroke-width="6"/><path d="M30,56 L45,71 L72,40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h4>قاعدة <em>«ما تخسرش»</em></h4>
+    <div class="mk"><span>السوق طاح</span><span class="num" id="mk">▼ 25 000</span></div>
+    <svg id="chart" viewBox="0 0 760 170" style="width:100%; height:170px; margin:8px 0 4px">
+      <line x1="0" y1="40" x2="760" y2="40" stroke="#111114" stroke-width="2" stroke-dasharray="8 8" opacity=".25"/>
+      <path id="mline" d="M0,60 L120,52 L240,80 L360,74 L480,110 L600,120 L760,150" fill="none" stroke="var(--red)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="pline" d="M0,40 L760,40" fill="none" stroke="var(--gold)" stroke-width="11" stroke-linecap="round"/>
+      <circle id="pdot" cx="760" cy="40" r="14" fill="var(--gold)" stroke="#111114" stroke-width="5"/>
+      <text x="740" y="24" font-family="Tajawal" font-weight="900" font-size="28" fill="#8A6514" text-anchor="end">القطعة تاعك</text>
+    </svg>
+    <div class="rr" id="q1"><span>راس مالك</span><span class="num">25 000</span></div>
+    <div class="rr" id="q2"><span>+ الصنعة</span><span class="num">1 500</span></div>
+    <div class="rr" id="q3"><span>+ الربح تاعك</span><span class="num">500</span></div>
+    <div class="sum" id="q4"><span>تتباع بـ</span><span class="num">27 000 DA/g</span></div>
+  </div>
+
+  <div id="dim"></div>
+  <div id="feats">
+    <div class="f"><div class="i">📈</div><div class="x">السومة تتبدّل وحدها</div></div>
+    <div class="f"><div class="i">🏷️</div><div class="x">باركود وإتيكيتات</div></div>
+    <div class="f"><div class="i">🧾</div><div class="x">الفاكتورة فـ ثانية</div></div>
+    <div class="f"><div class="i">💬</div><div class="x">الكريدي بالميساج</div></div>
+    <div class="f"><div class="i">🪪</div><div class="x">البطاقة تتقرا وحدها</div></div>
+    <div class="f"><div class="i">📶</div><div class="x">يخدم بلا أنترنات</div></div>
+  </div>
+
+  <div id="reveal">
+    <svg id="rlogo" viewBox="0 0 100 100"><use href="#logo"/></svg>
+    <svg id="sweep" viewBox="0 0 100 100" style="mix-blend-mode:screen"><defs><clipPath id="cl"><path d="M8 74 L24 34 L76 34 L92 74 Z"/></clipPath></defs>
+      <g clip-path="url(#cl)"><rect id="sw" x="-40" y="0" width="16" height="100" fill="#fff" opacity=".7" transform="skewX(-20)"/></g></svg>
+    <div class="name">قيراط</div>
+    <div class="latin">QIRAT · BIJOUTERIE</div>
+  </div>
+
+  <div class="card" id="c1">الذهب طلع اليوم…<small>ونتا مازال تبيع بسومة البارح؟</small></div>
+  <div class="card" id="c2">الكريدي فـ الكايي<br>والحساب بالماشينة…<small>وفـ الأخير، الغلطة تخلّصها نتا</small></div>
+  <div class="card" id="c4">يحسبها بسومة اليوم<small>ويقيّد البيعة والكريدي وحدو</small></div>
+  <div class="card" id="c5">كي يطيح السوق…<small>القطعة تاعك ما تتباعش تحت راس مالها</small></div>
+  <div class="card" id="c6">وكلّش فيه…<small>حتى بلا أنترنات</small></div>
+
+  <div id="end">
+    <svg class="band" style="top:110px" viewBox="0 0 1080 64" preserveAspectRatio="none"><rect width="1080" height="64" fill="url(#zelligeGold)"/></svg>
+    <svg class="logo" id="elogo" viewBox="0 0 100 100"><use href="#logo"/></svg>
+    <div class="name">قيراط</div>
+    <div class="latin">QIRAT · BIJOUTERIE</div>
+    <div class="offer">تشريه <em>مرّة برك</em><br>بلا أبونمون</div>
+    <div class="cta" id="cta">جرّبو 3 يّام بلاش</div>
+    <div class="hand" id="hand">👇</div>
+    <div class="wa">واتساب: <span class="num">+218 92 342 1379</span></div>
+    <div class="slogan">كل غرام بحسابو</div>
+  </div>
+</div>
+
+<script src="../../engine/timeline.js"></script>
+<script src="../../engine/characters.js"></script>
+<script>
+  document.getElementById('seller-pos').innerHTML = Chars.person('seller', { shirt: '#ffffff', vest: '#1F3B57', moustache: true, hair: '#2A2220', width: 310 });
+  document.getElementById('customer-pos').innerHTML = Chars.person('cust', { shirt: '#B4436C', hijab: '#1F7A74', width: 280 });
+
+  const { seg, lerp, ease, popInOut, count, bob, $, setAttr, clamp } = TL;
+
+  // timings — keep in sync with voice-script.md (re-time to the real recording later)
+  const T = { s2: 3.2, s3: 8.0, s4: 10.0, s4b: 13.2, s5: 17.0, s6: 23.0, s7: 27.0, end: 32.0 };
+
+  // the jeweller's sentence, revealed word by word as he says it
+  const said = 'بعت رقم 12 لفاطمة، خلّصت زوج ملاين والباقي كريدي.'.split(' ');
+  $('#bubble').innerHTML = '🎙️ ' + said.map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = [...document.querySelectorAll('#bubble .w')];
+  const bars = [...document.querySelectorAll('#wave i')];
+  const papers = [...document.querySelectorAll('.pp')];
+  const feats = [...document.querySelectorAll('#feats .f')];
+  const mline = $('#mline'); const ML = mline.getTotalLength(); mline.style.strokeDasharray = ML;
+
+  TL.scene({ duration: T.end, update(t) {
+    // ---------- people ----------
+    const aside = ease.inOut(seg(t, T.s4, T.s4 + .6));
+    setAttr('#customer-pos', 'transform', `translate(${lerp(290, 160, aside)},${1260 + bob(t, 3, 1.1)})`);
+    setAttr('#seller-pos', 'transform', `translate(${lerp(790, 925, aside)},${1250 + bob(t, 3, 1.1, .7)})`);
+
+    // where each one looks: the small thing that makes them alive
+    let sLook = [0, 0], cLook = [8, 0];
+    if (t < T.s2) sLook = [-6, -8];                 // seller looks up at the price board
+    else if (t < T.s3) sLook = [-10, 6];            // down at the notebook
+    else if (t < T.s6) { sLook = [-12, 0]; cLook = [10, -2]; }  // both at the phone
+    const sTalk = t > T.s4 + .1 && t < T.s4b - .1;
+    let sMood = 'smile', cMood = 'smile';
+    if (t > .8 && t < T.s3) sMood = 'worry';
+    if (t > T.s2 + 1.4 && t < T.s3) cMood = 'worry';
+    if (t > T.s4b) sMood = 'big';
+    if (t > T.s4b + 1.5) cMood = 'big';
+    Chars.face('seller', t, { mood: sMood, talk: sTalk, sweat: t > T.s2 + .6 && t < T.s3, blinkPhase: .4, look: sLook });
+    Chars.face('cust', t, { mood: cMood, blinkPhase: 1.7, look: cLook });
+    // seller shakes his head a little at the mistake, nods when it works
+    let sh = 0;
+    if (t > T.s2 + 2.8 && t < T.s3) sh = Math.sin(t * 14) * 4 * (1 - seg(t, T.s3 - .6, T.s3));
+    if (t > T.s4b + .2 && t < T.s4b + 1.2) sh = Math.sin((t - T.s4b) * 12) * 3;
+    setAttr('#seller-head', 'transform', `rotate(${sh} 0 -260)`);
+    setAttr('#cust-head', 'transform', `rotate(${t > T.s5 ? Math.sin(t * 2.5) * 2 : 0} 0 -260)`);
+
+    // living background: clock ticks, lamps sway, glints twinkle
+    setAttr('#clock-m', 'transform', `rotate(${Math.floor(t * 2) * 6} 940 560)`);
+    setAttr('#lampL', 'transform', `rotate(${Math.sin(t * 1.3) * 2} 150 250)`);
+    setAttr('#lampR', 'transform', `rotate(${Math.sin(t * 1.3 + 1) * 2} 930 250)`);
+    ['#g1', '#g2', '#g3'].forEach((g, i) => { $(g).style.opacity = String(Math.max(0, Math.sin(t * 2.4 + i * 2.1))); });
+
+    // ---------- S1 hook: the price goes up ----------
+    popInOut('#board', t, .15, T.s2 - .2, { from: 'down' });
+    count('#bp', t, .5, 2.0, 23000, 24400);
+    $('#up').style.opacity = t > 1.0 ? String(.6 + .4 * Math.sin(t * 10)) : '0';
+    popInOut('#loss', t, 1.9, T.s2 - .1, { from: 'up' });
+    $('#loss').style.marginTop = `${bob(t, 7, 1.5)}px`;
+
+    // ---------- S2 problem: notebook, calculator, flying papers ----------
+    popInOut('#kayi', t, T.s2 + .1, T.s3 - .4, { from: 'up', base: 'rotate(-3deg)' });
+    ['#k1', '#k2', '#k3', '#k4'].forEach((k, i) => { const q = seg(t, T.s2 + .5 + i * .45, T.s2 + .9 + i * .45); $(k).style.clipPath = `inset(0 0 0 ${100 - q * 100}%)`; });
+    const calcOn = t > T.s2 && t < T.s3 - .3;
+    $('#calc').style.opacity = calcOn ? '1' : '0';
+    $('#calc-num').textContent = t < T.s2 + 2 ? String(Math.floor((t * 9137) % 99999)) : 'Err';
+    $('#calc-num').setAttribute('fill', t < T.s2 + 2 ? '#111114' : '#D8443C');
+    papers.forEach((p, i) => {
+      const on = t > T.s2 + 1 + i * .3 && t < T.s3 - .2;
+      const tt = t - (T.s2 + 1 + i * .3);
+      const x = [70, 470, 600, 1010][i] + Math.sin(tt * 3 + i) * 40;
+      const y = 1150 - tt * (90 + i * 25) + Math.cos(tt * 4 + i) * 10;
+      p.setAttribute('transform', `translate(${x},${y}) rotate(${tt * (60 + i * 30) * (i % 2 ? -1 : 1)})`);
+      p.style.opacity = on ? '1' : '0';
+    });
+
+    // ---------- S3 logo reveal ----------
+    const rv = seg(t, T.s3, T.s3 + .25), rvo = seg(t, T.s4 - .25, T.s4);
+    $('#reveal').style.opacity = String(rv * (1 - rvo));
+    const drop = ease.pop(seg(t, T.s3 + .1, T.s3 + .8));
+    $('#rlogo').style.transform = `translateY(${lerp(-500, 0, Math.min(1, drop))}px) scale(${lerp(.5, 1, drop)})`;
+    $('#sweep').style.cssText = $('#rlogo').style.cssText + ';position:absolute;left:50%;top:560px;width:420px;margin-left:-210px;mix-blend-mode:screen';
+    setAttr('#sw', 'x', String(lerp(-40, 140, seg(t, T.s3 + .9, T.s3 + 1.5))));
+    popInOut('#reveal .name', t, T.s3 + .5, null, { from: 'up' });
+    popInOut('#reveal .latin', t, T.s3 + .8, null, { from: 'scale' });
+
+    // ---------- S4 voice ----------
+    const phIn = ease.back(seg(t, T.s4 + .1, T.s4 + .7)), phOut = ease.in(seg(t, T.s5, T.s5 + .4));
+    $('#phone').style.opacity = t > T.s4 + .1 && t < T.s5 + .4 ? '1' : '0';
+    $('#phone').style.transform = `translateY(${lerp(1300, 0, phIn) + lerp(0, 1300, phOut)}px) rotate(${lerp(-8, 0, phIn)}deg)`;
+    const listening = t > T.s4 + .4 && t < T.s4b;
+    [['#ring1', 0], ['#ring2', .5]].forEach(([r, d]) => {
+      const ph = ((t + d) % 1);
+      $(r).style.opacity = listening ? String(1 - ph) : '0';
+      $(r).style.transform = `scale(${1 + ph * .8})`;
+    });
+    bars.forEach((b, i) => { b.style.height = `${listening ? 16 + Math.abs(Math.sin(t * 13 + i * 1.7)) * 60 : 12}px`; b.style.opacity = listening ? '1' : '.25'; });
+    popInOut('#bubble', t, T.s4 + .3, T.s4b + .1, { from: 'scale' });
+    words.forEach((w, i) => w.classList.toggle('on', t > T.s4 + .4 + i * ((T.s4b - T.s4 - .8) / words.length)));
+    popInOut('#rcpt', t, T.s4b, null, { from: 'scale' });
+    ['#p1', '#p2', '#p3', '#p4'].forEach((p, i) => popInOut(p, t, T.s4b + .3 + i * .45, null, { from: 'up' }));
+    count('#ptot', t, T.s4b + .75, T.s4b + 2.0, 0, 205000, { suffix: ' DA' });
+
+    // ---------- S5 never at a loss ----------
+    popInOut('#rule', t, T.s5 + .2, T.s6 - .3, { from: 'up' });
+    count('#mk', t, T.s5 + .6, T.s5 + 2.4, 25000, 23500, { prefix: '▼ ' });
+    mline.style.strokeDashoffset = String(ML * (1 - seg(t, T.s5 + .6, T.s5 + 2.4)));
+    setAttr('#pdot', 'cy', String(40 + bob(t, 3, 2)));
+    ['#q1', '#q2', '#q3'].forEach((q, i) => popInOut(q, t, T.s5 + 2.6 + i * .4, null, { from: 'up' }));
+    popInOut('#q4', t, T.s5 + 3.9, null, { from: 'scale' });
+    popInOut('#shield', t, T.s5 + 4.4, null, { from: 'scale', base: 'rotate(-12deg)' });
+
+    // ---------- S6 everything else ----------
+    const dm = seg(t, T.s6, T.s6 + .3) * (1 - seg(t, T.s7, T.s7 + .2));
+    $('#dim').style.opacity = String(dm);
+    feats.forEach((f, i) => popInOut(f, t, T.s6 + .2 + i * .35, T.s7 - .2, { from: 'scale' }));
+
+    // ---------- captions ----------
+    popInOut('#c1', t, .3, T.s2 - .3, { from: 'up' });
+    popInOut('#c2', t, T.s2 + .2, T.s3 - .3, { from: 'up' });
+    popInOut('#c4', t, T.s4b + .5, T.s5 - .3, { from: 'up' });
+    popInOut('#c5', t, T.s5 + .5, T.s6 - .3, { from: 'up' });
+    popInOut('#c6', t, T.s6 + .5, T.s7 - .3, { from: 'up' });
+    $('#badge').style.opacity = (t < T.s3 || (t > T.s4 && t < T.s7)) ? '1' : '0';
+
+    // ---------- S7 end card ----------
+    const e = seg(t, T.s7, T.s7 + .5);
+    $('#end').style.opacity = String(e);
+    $('#end').style.clipPath = `circle(${lerp(0, 150, ease.out(e))}% at 50% 40%)`;
+    const lg = ease.pop(seg(t, T.s7 + .2, T.s7 + .9));
+    $('#elogo').style.transform = `scale(${lerp(.4, 1, lg)}) rotate(${Math.sin(t * 2) * 3}deg)`;
+    popInOut('#end .offer', t, T.s7 + .9, null, { from: 'up' });
+    popInOut('#cta', t, T.s7 + 1.6, null, { from: 'scale', base: 'translateX(-50%)' });
+    if (t > T.s7 + 2.2) $('#cta').style.transform = `translateX(-50%) scale(${1 + Math.max(0, Math.sin((t - T.s7) * 6)) * .05})`;
+    popInOut('#hand', t, T.s7 + 2.2, null, { from: 'scale' });
+    $('#hand').style.marginTop = `${Math.abs(Math.sin(t * 6)) * 22}px`;
+  }});
+</script>
+</body>
+</html>

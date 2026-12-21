@@ -56,7 +56,11 @@
   }
 
   // mood: 'smile' | 'big' | 'worry'; talk: boolean
-  function face(id, t, { mood = 'smile', talk = false, blinkPhase = 0, sweat = false } = {}) {
+  function face(id, t, { mood = 'smile', talk = false, blinkPhase = 0, sweat = false, look = [0, 0], breathe = true } = {}) {
+    // eyes follow what matters on screen (look = [dx, dy] in px)
+    ['eyes', 'eyes-shut'].forEach(k => TL.setAttr(`#${id}-${k}`, 'transform', `translate(${look[0]},${look[1]})`));
+    // breathing: the chest rises a little, never perfectly still
+    if (breathe) TL.setAttr(`#${id}-body`, 'transform', `translate(0,${-Math.sin(t * 2.2 + blinkPhase) * 2}) scale(1,${1 + Math.sin(t * 2.2 + blinkPhase) * .008})`);
     const shut = TL.blinking(t, blinkPhase);
     TL.show(`#${id}-eyes`, !shut);
     TL.show(`#${id}-eyes-shut`, shut);
