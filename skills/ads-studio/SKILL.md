@@ -68,6 +68,11 @@ Every ad must have all of these; review the stills against this list before rend
    then `--audio voice.mp3`. Adjust `T` in the scene to the real voice timing, not the other way round.
 6. Music: royalty-free only (Pixabay Music, Facebook Sound Collection). Duck it to about −18 dB under the voice.
 
+## Approved template (23/12/2026)
+`ads/qirat-a/scene.html`: shop hook → logo → big phone, one screen per sentence → WhatsApp button. Copy it for the other apps: change the
+palette, set, screens, `C` (captions), `S` (screen times) and the numbers. `sfx.py` makes the small sounds. Voice steps: `tools/cut-voice.md`.
+Render faster in parallel parts: `--from FRAME --to FRAME`, then ffmpeg concat (50 s in about a minute on 4 CPUs).
+
 ## Rules
 - Prices and weights shown on screen are examples unless the owner gives real ones. Say so in the script.
 - Never use another company's logo or a real person's face/name.

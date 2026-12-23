@@ -1,0 +1,102 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>قيراط B</title>
+<link rel="stylesheet" href="../../engine/brand.css">
+<style>
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.full{position:absolute;inset:0;opacity:0}
+.card{font-size:62px;padding:34px 40px 26px}.card .g{color:var(--green)}.card .r{color:var(--red)}
+#book{position:absolute;left:250px;top:1000px;width:580px;height:330px;background:#FFFDF5 repeating-linear-gradient(#FFFDF5 0 62px,#B9D4F0 62px 65px);border:var(--line) solid var(--ink);border-radius:16px;direction:rtl;padding:14px 64px 0 26px;box-shadow:0 16px 0 var(--ink);font-weight:800;font-size:40px;line-height:65px;color:#2B3A67;white-space:nowrap;overflow:hidden}
+#book:before{content:none;position:absolute;right:46px;top:0;bottom:0;width:4px;background:#E98C7A}#book b{color:var(--red);font-weight:900}#book s{text-decoration-thickness:5px}
+.q{position:absolute;background:#fff;border:var(--line) solid var(--ink);border-radius:36px;padding:20px 36px 12px;font-weight:900;font-size:58px;direction:rtl;box-shadow:0 10px 0 var(--ink);opacity:0;white-space:nowrap}
+#reveal{background:var(--ink);direction:rtl;text-align:center}#reveal svg{position:absolute;left:290px;top:400px;width:500px}
+#reveal .n{position:absolute;top:800px;left:0;right:0;font-weight:900;font-size:230px;line-height:1;color:#E2BE64}
+#reveal .l{position:absolute;left:60px;right:60px;font-weight:800;color:var(--ivory);font-size:74px}
+#reveal .l em{font-style:normal;color:#E2BE64}
+#feat{background:var(--gold)}#feat .ray{position:absolute;left:-860px;top:-640px;width:2800px;height:2800px;opacity:.16;background:repeating-conic-gradient(#fff 0 9deg,transparent 9deg 18deg);border-radius:50%}
+#phone{position:absolute;left:190px;top:215px;width:700px;height:1090px;background:var(--ink);border-radius:84px;padding:26px;box-shadow:0 22px 0 rgba(17,17,20,.35)}
+#screen{position:relative;width:100%;height:100%;background:var(--ivory);border-radius:60px;overflow:hidden;direction:rtl}
+#bar{position:absolute;top:0;left:0;right:0;height:104px;background:var(--ink);color:#E2BE64;font-weight:900;font-size:44px;padding:30px 40px 0;display:flex;justify-content:space-between}#bar span{font-size:28px;color:#aaa69b;font-weight:700;padding-top:12px}
+.s{position:absolute;inset:104px 0 0 0;padding:30px 32px;opacity:0}
+.h{font-weight:900;font-size:46px;margin-bottom:20px}
+.row{background:#fff;border:5px solid var(--ink);border-radius:28px;padding:20px 28px 14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:42px;line-height:1.25;opacity:0}
+.row small{display:block;font-size:29px;font-weight:700;color:#6b675c}.row .v{font-weight:900;font-size:50px;white-space:nowrap}
+.bigb{background:var(--green);color:#fff;border:5px solid var(--ink);border-radius:34px;font-weight:900;font-size:66px;text-align:center;padding:30px 0 18px;box-shadow:0 12px 0 var(--ink)}
+#bo{position:absolute;left:270px;top:560px;width:540px;background:#fff;border:var(--line) solid var(--ink);direction:rtl;padding:30px 36px 34px;font-weight:700;font-size:36px;line-height:1.65;opacity:0;box-shadow:0 14px 0 rgba(17,17,20,.4)}
+#bo h4{font-size:58px;font-weight:900;text-align:center;line-height:1.2;color:var(--gold-dark)}#bo p{display:flex;justify-content:space-between}#bo .t{border-top:4px dashed var(--ink);margin-top:10px;padding-top:10px;font-weight:900;font-size:46px}
+.tile{border:5px solid var(--ink);border-radius:34px;padding:24px 34px 16px;margin-bottom:24px;background:#fff;opacity:0}.tile i{font-style:normal;display:block;font-weight:800;font-size:44px}.tile b{font-size:90px;font-weight:900;line-height:1.05;display:block}.tile .gr{font-size:40px;font-weight:800;color:var(--gold-dark);opacity:0}
+.board{background:var(--ink);color:#E2BE64;border-radius:34px;padding:26px;text-align:center;font-weight:800;font-size:40px;margin-bottom:24px}.board b{display:block;font-size:92px;font-weight:900;color:#fff;line-height:1.15}
+#mic{width:210px;height:210px;border-radius:50%;background:var(--red);border:6px solid var(--ink);margin:20px auto 0;display:grid;place-items:center;position:relative}#mic:before,#mic:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:8px solid var(--red);opacity:var(--o,.0);transform:scale(var(--k,1))}
+#wav{display:flex;gap:10px;justify-content:center;align-items:center;height:110px;margin-top:22px}#wav i{width:14px;background:var(--ink);border-radius:9px}
+#say{font-weight:900;font-size:50px;line-height:1.4;color:#1f7a74;text-align:center;min-height:210px;margin-top:8px}
+#ex{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:25px;font-weight:700;color:#7a766b}
+#end{background:var(--ink);direction:rtl;text-align:center}#end svg.i{position:absolute;left:330px;top:250px;width:420px}
+#end .n{position:absolute;top:590px;left:0;right:0;font-weight:900;font-size:200px;color:#E2BE64;line-height:1}#end .sl{position:absolute;top:1235px;left:0;right:0;font-weight:900;font-size:92px;color:var(--ivory)}
+#wa{position:absolute;left:90px;right:90px;top:880px;background:#25A244;color:#fff;border:8px solid #fff;border-radius:999px;padding:44px 30px 32px;font-size:76px;font-weight:900;display:flex;gap:24px;align-items:center;justify-content:center;white-space:nowrap}#wa svg{width:104px;flex:none}
+#hand{position:absolute;left:150px;top:1375px;width:120px;opacity:0}
+#s7 .tile{padding:14px 34px 6px;margin-bottom:18px}#s7 .row{padding:14px 28px 8px;margin-bottom:18px}
+</style></head><body><div id="stage">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DA9A"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8F6A1F"/></linearGradient>
+<symbol id="ing" viewBox="0 25 100 58"><path d="M8 74L24 34H76L92 74Z" fill="url(#ig)" stroke="#111114" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 34H76L71 42H29Z" fill="#F6E2A8" opacity=".6"/><rect x="36" y="48" width="28" height="18" rx="4" fill="none" stroke="#5B4214" stroke-width="2.4"/><text x="50" y="61.5" font-family="Tajawal" font-weight="800" font-size="12.5" fill="#5B4214" text-anchor="middle">18K</text></symbol></defs></svg>
+<svg class="world" viewBox="0 0 1080 1920" id="world"></svg>
+<div id="book" style="background:#7a3b2a;color:#F3E3B8;text-align:center;padding:90px 0 0;font-size:84px;font-weight:900;line-height:1.3">الكرّاس</div><div class="q" id="q1" style="left:235px;top:300px;font-size:76px;color:var(--green)">حانوت منظّم ✓</div>
+<div class="full" id="reveal"><svg id="ri" viewBox="0 25 100 58"><use href="#ing" x="0" y="25" width="100" height="58"/></svg><div class="n" id="rn">قيراط</div><div class="l" id="r1" style="top:1060px">لوجيسيال <em>مدروس ومجرّب</em></div><div class="l" id="r2" style="top:1165px">مخصّص لجماعة الذهب</div><div class="l" id="r3" style="top:1310px;font-size:80px;color:var(--ink)"><span style="background:#E2BE64;border-radius:24px;padding:22px 34px 8px;display:inline-block">ينظّملك الحانوت كامل</span></div></div>
+<div class="full" id="feat"><div class="ray" id="ray"></div>
+<div id="phone"><div id="screen"><div id="bar">قيراط<span>◆ الحانوت</span></div>
+<div class="s" id="s4"><div class="h">بيع قطعة</div><div class="row" style="opacity:1"><div>خاتم<small>عيار 18 · رقم 12</small></div><div class="v num">4.50 g</div></div><div class="row" style="opacity:1"><div>السومة</div><div class="v num" style="color:var(--green)">121 500 DA</div></div><div style="height:250px;display:grid;place-items:center"><svg width="260" viewBox="0 0 100 100"><circle cx="50" cy="60" r="28" fill="none" stroke="#111114" stroke-width="14"/><circle cx="50" cy="60" r="28" fill="none" stroke="#C9A24B" stroke-width="9"/><path d="M36 24L50 38 64 24 58 14H42Z" fill="#8FD3F4" stroke="#111114" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="bigb" id="sell">بيع</div></div>
+<div class="s" id="s5"><div class="h">السلعة</div><div class="tile" id="t1"><i>دخلت</i><b class="num"><span id="n1">0</span></b><span class="gr">بالغرام: <span class="num">540 g</span></span></div><div class="tile" id="t2"><i>تباعت</i><b class="num" style="color:var(--green)"><span id="n2">0</span></b><span class="gr">بالغرام: <span class="num">171 g</span></span></div><div class="tile" id="t3" style="background:#F3E3B8"><i>بقات</i><b class="num"><span id="n3">0</span></b><span class="gr">بالغرام: <span class="num">369 g</span></span></div></div>
+<div class="s" id="s6"><div class="board">سومة الغرام · عيار 18<b class="num"><span id="pr">24 000</span> DA</b></div><div id="tags"></div></div>
+<div class="s" id="s7"><div class="h">الباقي كريدي</div><div class="row" style="opacity:1"><div>المجموع</div><div class="v num">121 500 DA</div></div><div class="row" id="k0" style="background:#dff3e5"><div>خلّص</div><div class="v num" style="color:var(--green)">80 000 DA</div></div><div class="tile" id="d1"><i>شكون</i><b style="font-size:66px">فاطمة</b></div><div class="tile" id="d2"><i>شحال</i><b class="num" style="color:var(--red);font-size:66px">41 500 DA</b></div><div class="tile" id="d3" style="background:#FFE08A"><i>وقتاش</i><b class="num" style="font-size:66px">28/12</b></div></div>
+<div class="s" id="s10"><div class="h">كمال، المورّد</div><div class="tile" id="p1"><i>واش جاب</i><b class="num">120 g</b></div><div class="tile" id="p2" style="background:#dff3e5"><i>واش خلّصتو</i><b class="num" style="color:var(--green)">85 g</b></div><div class="tile" id="p3" style="background:#F3E3B8"><i>واش باقي</i><b class="num" style="color:var(--red)">35 g</b></div></div>
+<div class="s" id="s8" style="background:#1b2140"><div class="h" style="color:#fff">حساب اليوم</div><div class="tile" id="e1"><i>بعت</i><b class="num"><span id="m1">0</span> <span style="font-size:46px">DA</span></b></div><div class="tile" id="e2" style="background:#dff3e5"><i>ربحت</i><b class="num" style="color:var(--green)"><span id="m2">0</span> <span style="font-size:46px">DA</span></b></div><div class="tile" id="e3" style="background:#F3E3B8"><i>ليكيديتي</i><b class="num"><span id="m3">0</span> <span style="font-size:46px">DA</span></b></div></div>
+<div class="s" id="s9"><div id="mic"><svg width="100" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11.5a7 7 0 0014 0M12 18.5V22"/></svg></div><div id="wav"></div><div id="say"></div><div class="row" id="v1"><div>رقم <span class="num">12</span> · فاطمة<small>البيع تقيّد وحدو</small></div><div class="v" style="color:var(--green)">✓</div></div><div class="row" id="v2" style="background:#F3E3B8"><div>الباقي<small>دخل فـ الكريدي</small></div><div class="v" style="color:var(--green)">✓</div></div></div>
+<div id="ex">الأرقام مثال</div></div></div>
+<div id="bo"><h4>البو</h4><p><span>خاتم عيار 18</span><span class="num">4.50 g</span></p><p><span>الكليان</span><span>فاطمة</span></p><p class="t"><span>المجموع</span><span class="num">121 500 DA</span></p></div></div>
+<div class="full" id="end"><svg class="i" id="ei" viewBox="0 25 100 58"><use href="#ing" x="0" y="25" width="100" height="58"/></svg><div class="n">قيراط</div><div id="wa"><svg viewBox="0 0 100 100"><path d="M50 8a42 42 0 0 0-36 63L8 92l22-6A42 42 0 1 0 50 8z" fill="#fff"/><path d="M36 30c-3 0-6 4-6 8 0 12 18 30 30 30 4 0 8-3 8-6l-1-4-9-4-4 4c-6-2-12-8-14-14l4-4-4-9z" fill="#25A244"/></svg>ابعثلنا فـ الواتساب</div><div class="sl" id="sl">كل غرام بحسابو</div><svg id="hand" viewBox="0 0 60 70"><path d="M22 34V9a6 6 0 0112 0v20l14 4c5 1 7 5 6 10l-4 20H24L9 46c-4-5 2-11 7-8z" fill="#fff" stroke="#111114" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div id="caps"></div>
+</div>
+<script src="../../engine/timeline.js"></script><script src="../../engine/characters.js"></script>
+<script>
+const {seg,ease,lerp,clamp,$,popInOut:P,count,bob}=TL;
+const K='stroke="#111114" stroke-width="6" stroke-linejoin="round"';
+let sh='';for(let r=0;r<2;r++){const y=560+r*190;sh+=`<rect x="90" y="${y}" width="900" height="24" fill="var(--wood)" ${K}/>`;for(let i=0;i<7;i++){const x=150+i*130;sh+=i%2?`<circle cx="${x}" cy="${y-38}" r="26" fill="none" stroke="#111114" stroke-width="18"/><circle cx="${x}" cy="${y-38}" r="26" fill="none" stroke="var(--gold)" stroke-width="9"/>`:`<path d="M${x-36},${y-4} Q${x},${y-120} ${x+36},${y-4} Z" fill="#4b2230" ${K}/><path d="M${x-22},${y-34} Q${x},${y+6} ${x+22},${y-34}" fill="none" stroke="var(--gold)" stroke-width="9"/>`;sh+=`<path class="gl" d="M${x+20},${y-80}l5,14 14,5-14,5-5,14-5-14-14-5 14-5z" fill="#fff"/>`}}
+let z='';for(let i=0;i<18;i++)z+=`<path d="M${i*60},1290 l30,-30 30,30 -30,30z" fill="${i%2?'var(--zellige-a)':'var(--zellige-b)'}" stroke="#111114" stroke-width="4"/>`;
+$('#world').innerHTML=`<rect width="1080" height="1920" fill="var(--wall)"/><path d="M60,1240V520C60,250 300,190 540,190S1020,250 1020,520V1240" fill="var(--wall-shade)" ${K}/>${sh}<g id="om" transform="translate(540,1240)">${Chars.person('om',{vest:'#3b2a20',moustache:true,width:360})}</g><rect x="-10" y="1230" width="1100" height="90" fill="#F6F4EF" ${K}/>${z}<rect x="-10" y="1320" width="1100" height="620" fill="var(--wood)" ${K}/><path d="M0,1430H1080M0,1560H1080M0,1700H1080" stroke="var(--wood-dark)" stroke-width="6"/><rect id="night" width="1080" height="1920" fill="#0d1330" opacity="0"/>`;
+$('#tags').innerHTML=['خاتم 4.50','سلسلة 8.20','دمليج 12.00','بروش 3.10'].map(x=>{const[n,g]=x.split(' ');return`<div class="row" style="opacity:1" data-g="${g}"><div>${n}<small class="num">${g} g</small></div><div class="v num"></div></div>`}).join('');
+$('#wav').innerHTML='<i></i>'.repeat(17);
+const C=[[.1,2.8,'شوف كيفاش يخدم<br>حانوت ذهب <span class="g">بلا كرّاس</span>'],
+[6.15,8.35,'<span style="color:var(--gold-dark)">الصباح:</span> تحط<br>سومة الغرام <span class="g">مرّة</span>'],[8.4,10.4,'وتتبدّل على<br><span class="g">السلعة كاملة</span>'],
+[10.48,14,'يجي الكليان: <span class="g">ضغطة وحدة</span><small>والبو يخرج</small>'],
+[14.03,16.35,'ما خلّصش كامل؟<br><span class="r">الباقي كريدي</span>'],[16.4,18.85,'<span class="g">شكون، شحال، ووقتاش</span>'],
+[18.88,23.05,'يجي المورّد:<br><span class="g">كل حساباتو قدّامك</span>'],
+[23.1,27.25,'<span style="color:#2E5C9A">وفـ الليل</span><br><span class="g">تعرف كلّش</span>'],[27.3,28.4,'<span class="g">كلّش قدّامك</span>'],
+[28.44,31.5,'ما تحبش تكتب؟<br><span class="g">اهدر معاه، وهو يقيّد</span>']];
+$('#caps').innerHTML=C.map((c,i)=>`<div class="card" id="c${i}">${c[2]}</div>`).join('');
+const say='«بعت رقم 12 لفاطمة، والباقي كريدي»'.split(' ');
+const S=[['s6',6.1,10.44],['s4',10.44,13.98],['s7',13.98,18.84],['s10',18.84,23.06],['s8',23.06,28.4],['s9',28.4,31.54]];
+const O=(e,v)=>{$(e).style.opacity=v};const row=(id,t,a)=>{const p=seg(t,a,a+.35);const e=$(id);e.style.opacity=clamp(p*3);e.style.transform=`translateX(${lerp(160,0,ease.back(p))}px)`};
+const mix=(a,b,p)=>`rgb(${a.map((x,i)=>Math.round(lerp(x,b[i],p)))})`;
+function U(t){
+ C.forEach((c,i)=>P('#c'+i,t,c[0],c[1]-.18,{dur:.28}));
+ Chars.face('om',t,{mood:t>1.5?'big':'smile',look:[Math.sin(t*2)*5,4]});document.getElementById('om-head').setAttribute('transform',`rotate(${Math.sin(t*2.2)*2} 0 -260)`);
+ document.querySelectorAll('.gl').forEach((g,i)=>g.style.opacity=Math.max(0,Math.sin(t*2.4+i*1.7))**4);
+ const f=ease.in(seg(t,1.45,2.1));$('#book').style.transform=`translate(${f*900}px,${-f*240}px) rotate(${-3+f*70}deg)`;P('#q1',t,1.95,2.9);
+ O('#reveal',t>=2.82&&t<6.12?1:0);if(t>=2.8&&t<6.2){const p=seg(t,2.84,3.3);$('#ri').style.transform=`translateY(${lerp(-900,0,p<1?1-Math.abs(Math.cos(p*Math.PI*1.5))*(1-p)**1.2:1)}px) rotate(${Math.sin(t*2)*1.5}deg)`;P('#rn',t,2.9,null);P('#r1',t,3.45,null,{from:'up'});P('#r2',t,4.62,null,{from:'up'});O('#r3',0)}
+ O('#feat',t>=6.1&&t<31.55?1:0);if(t>=6&&t<31.6){
+ const day=[244,196,84],noon=[201,162,75],night=[29,38,82];$('#feat').style.background=t<22?mix(day,noon,seg(t,10,11)):mix(noon,night,seg(t,23,23.5));
+ $('#ray').style.transform=`rotate(${t*7}deg)`;$('#ray').style.opacity=t>23.2?.07:.16;
+ const cut=S.find(s=>t>=s[1]&&t<s[2])||S[0],a=ease.pop(seg(t,6.12,6.6)),k=seg(t,cut[1],cut[1]+.3);
+ $('#phone').style.transform=`translateY(${bob(t,5,.5)}px) scale(${lerp(.75,1,a)*(1+.03*(1-ease.out(k)))}) rotate(${Math.sin(t*1.1)*.6}deg)`;
+ S.forEach(s=>O('#'+s[0],s===cut?1:0));O('#ex',['s8','s9'].includes(cut[0])?0:1);
+ const v=lerp(24000,27000,ease.inOut(seg(t,7.1,8)));$('#pr').textContent=TL.fmt(Math.round(v/100)*100);
+ document.querySelectorAll('#tags .row').forEach((r,i)=>{const q=seg(t,8.5+i*.28,8.85+i*.28),pp=q>=.5?27000:24000,e=r.lastElementChild;e.textContent=TL.fmt(r.dataset.g*pp)+' DA';e.style.color=q>=.5?'var(--green)':'var(--ink)';r.style.transform=`rotateX(${Math.sin(q*Math.PI)*80}deg)`});
+ const pr=seg(t,12.15,12.3)-seg(t,12.3,12.5);$('#sell').style.transform=`translateY(${pr*12}px)`;$('#sell').style.boxShadow=`0 ${12-pr*12}px 0 #111114`;$('#sell').textContent=t>12.4?'تباعت ✓':'بيع';
+ const bp=seg(t,12.85,13.35);O('#bo',t>12.8&&t<13.96?clamp(bp*5):0);$('#bo').style.transform=`translateY(${lerp(-420,0,ease.back(bp))}px) rotate(${lerp(-9,-4,bp)}deg)`;
+ row('#k0',t,14.35);row('#d1',t,16.35);row('#d2',t,17);row('#d3',t,17.72);
+ row('#p1',t,19.88);row('#p2',t,20.66);row('#p3',t,21.82);
+ row('#e1',t,23.85);row('#e2',t,24.75);row('#e3',t,25.95);count('#m1',t,23.9,24.6,0,486000);count('#m2',t,24.8,25.5,0,62000);count('#m3',t,26,26.8,0,310000);
+ const sp=t>29.3&&t<30.7;$('#mic').style.setProperty('--k',1+(t*1.3%1)*.5);$('#mic').style.setProperty('--o',sp?1-(t*1.3%1):0);
+ document.querySelectorAll('#wav i').forEach((w,i)=>w.style.height=(sp?18+80*Math.abs(Math.sin(t*9+i*1.3)*Math.sin(t*4+i*.6)):14)+'px');
+ $('#say').textContent=say.slice(0,Math.ceil(seg(t,29.3,30.4)*say.length)).join(' ');row('#v1',t,30.5);row('#v2',t,30.75);}
+ O('#end',t>=31.52?1:0);if(t>31.4){const p=ease.pop(seg(t,31.52,32));$('#ei').style.transform=`scale(${lerp(.5,1,p)}) rotate(${Math.sin(t*2)*2}deg)`;$('#wa').style.transform=`scale(${lerp(.6,1,ease.pop(seg(t,31.65,32.1)))*(1+.035*Math.sin(t*7))})`;P('#sl',t,34.7,null,{from:'up'});O('#hand',clamp(seg(t,32,32.3)));$('#hand').style.transform=`translateY(${-330+Math.abs(Math.sin(t*4))*40}px)`}
+}
+TL.scene({duration:37,update:U});
+</script></body></html>

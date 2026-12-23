@@ -40,7 +40,7 @@ if (stills) {
   process.exit(0);
 }
 
-const total = Math.round(duration * fps);
+const total = Math.round(duration * fps);const F0=Number(opt('--from',0)),F1=Math.min(total,Number(opt('--to',total)));
 const ffArgs = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
 if (audio) ffArgs.push('-i', audio);
 ffArgs.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps));
@@ -49,7 +49,7 @@ ffArgs.push('-movflags', '+faststart', outPath);
 const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 
 const t0 = Date.now();
-for (let i = 0; i < total; i++) {
+for (let i = F0; i < F1; i++) {
   await page.evaluate(t => window.__setTime(t), i / fps);
   const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
   if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
