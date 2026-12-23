@@ -1,0 +1,6 @@
+#!/bin/bash
+# tools/make.sh ID VOICE.mp3 OUT.mp4 : يصوّر (4 أجزاء مع بعض) ويركّب الصوت
+set -e; N=$(node -e "global.window={};eval(require('fs').readFileSync('ads/$1/scene.html','utf8').match(/window.AD=.*?(?=<\/script>)/s)[0]);console.log(Math.round(window.AD.dur*30))"); H=$(cat ads/$1/scene.html ads/kit/kit.* engine/*.css engine/*.js | sha1sum | cut -c1-10); P=out/$1-$H; Q=$(( (N+3)/4 ))
+if [ ! -f $P.mp4 ]; then for i in 0 1 2 3; do E=$(( (i+1)*Q )); [ $E -gt $N ] && E=$N; node engine/render.mjs ads/$1/scene.html $P.$i.mp4 --from $((i*Q)) --to $E >$P.$i.log 2>&1 & done; wait; for i in 0 1 2 3; do echo "file $(basename $P).$i.mp4"; done >$P.txt; ffmpeg -v error -y -f concat -i $P.txt -c copy $P.mp4; rm -f $P.[0-3].* $P.txt; fi
+ffmpeg -v error -y -i $P.mp4 -i "$2" -i out/$1.sfx.wav -filter_complex "[1]apad[v];[v][2]amix=2:normalize=0:duration=shortest,alimiter=limit=0.84,volume=-1.6dB[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$3"
+echo "$3 frames $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$3")/$N $(ffmpeg -hide_banner -i "$3" -af ebur128=peak=true -f null - 2>&1 | grep -E 'I:|Peak:' | tail -2 | tr -s ' \n' ' ')"

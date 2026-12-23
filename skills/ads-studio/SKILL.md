@@ -73,6 +73,11 @@ Every ad must have all of these; review the stills against this list before rend
 palette, set, screens, `C` (captions), `S` (screen times) and the numbers. `sfx.py` makes the small sounds. Voice steps: `tools/cut-voice.md`.
 Render faster in parallel parts: `--from FRAME --to FRAME`, then ffmpeg concat (50 s in about a minute on 4 CPUs).
 
+## One spec per video (23/12/2026)
+`ads/kit/specs.mjs` describes each ad (colour, logo, captions, screens, times); `node ads/kit/specs.mjs` writes `ads/<id>/scene.html`.
+`node tools/sfx.mjs ID && python tools/sfx.py ID` makes the small sounds from the same times; `tools/make.sh ID voice.mp3 out.mp4` renders in 4 parts and mixes.
+A new voice or a new first line reuses the rendered picture: only the sound is mixed again. Voice cutting by word: `voice-engine/edl.py` in the hub repo.
+
 ## Rules
 - Prices and weights shown on screen are examples unless the owner gives real ones. Say so in the script.
 - Never use another company's logo or a real person's face/name.
